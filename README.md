@@ -41,7 +41,7 @@ The account, and the data plane roles that grant access to its tables, come from
 ```hcl
 module "tables" {
   source  = "libre-devops/cosmosdb-table/azurerm"
-  version = "~> 1.0"
+  version = "~> 5.0"
 
   cosmosdb_account_id = module.cosmosdb.ids["cosmos-ldo-uks-dev-001"]
 
@@ -99,14 +99,14 @@ The Requirements, Providers, Inputs, Outputs, and Resources below are generated 
 
 | Name | Version |
 | ---- | ------- |
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0, < 2.0.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0.0, < 5.0.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.17.0, < 2.0.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 5.0.0, < 6.0.0 |
 
 ## Providers
 
 | Name | Version |
 | ---- | ------- |
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.0.0, < 5.0.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 5.0.0, < 6.0.0 |
 
 ## Modules
 

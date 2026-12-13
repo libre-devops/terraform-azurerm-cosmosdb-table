@@ -16,14 +16,15 @@ module "tags" {
 
 module "rg" {
   source  = "libre-devops/rg/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_groups = [{ name = local.rg_name, location = local.location, tags = module.tags.tags }]
 }
 
 # A serverless API for Table account to hold the table (Entra ID only, from the account module).
 module "cosmosdb" {
-  source = "git::https://github.com/libre-devops/terraform-azurerm-cosmosdb-account.git?ref=1.0.0"
+  source  = "libre-devops/cosmosdb-account/azurerm"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location

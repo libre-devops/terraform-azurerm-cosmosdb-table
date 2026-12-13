@@ -20,7 +20,7 @@ module "tags" {
 
 module "rg" {
   source  = "libre-devops/rg/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_groups = [{ name = local.rg_name, location = local.location, tags = module.tags.tags }]
 }
@@ -28,7 +28,8 @@ module "rg" {
 # A provisioned API for Table account, so each table can carry its own throughput, with the
 # deployer holding the built-in data reader role on the account.
 module "cosmosdb" {
-  source = "git::https://github.com/libre-devops/terraform-azurerm-cosmosdb-account.git?ref=1.0.0"
+  source  = "libre-devops/cosmosdb-account/azurerm"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location

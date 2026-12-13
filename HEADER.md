@@ -41,7 +41,7 @@ The account, and the data plane roles that grant access to its tables, come from
 ```hcl
 module "tables" {
   source  = "libre-devops/cosmosdb-table/azurerm"
-  version = "~> 1.0"
+  version = "~> 5.0"
 
   cosmosdb_account_id = module.cosmosdb.ids["cosmos-ldo-uks-dev-001"]
 
